@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "RAG Pipeline Local",
+    "description": "API collection for the local RAG pipeline with pgvector, Redis, and Ollama",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health", ""]
+        }
+      }
+    },
+    {
+      "name": "Ingest TXT File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample_docs/infrastructure-overview.txt"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8000/ingest/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["ingest", ""]
+        }
+      }
+    },
+    {
+      "name": "Query (Streaming SSE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is CI/CD?\",\n  \"top_k\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query", ""]
+        }
+      }
+    },
+    {
+      "name": "Query (Sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is Kubernetes?\",\n  \"top_k\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query/sync",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query", "sync"]
+        }
+      }
+    },
+    {
+      "name": "MCP - Search Documents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"infrastructure automation\",\n  \"top_k\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/mcp/search_documents",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["mcp", "search_documents"]
+        }
+      }
+    },
+    {
+      "name": "MCP - Ingest Document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"This is a test document about machine learning and neural networks.\",\n  \"title\": \"ML Overview\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/mcp/ingest_document",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["mcp", "ingest_document"]
+        }
+      }
+    },
+    {
+      "name": "MCP - List Documents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/mcp/list_documents",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["mcp", "list_documents"]
+        }
+      }
+    }
+  ]
+}
